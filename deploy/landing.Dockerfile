@@ -55,7 +55,7 @@ RUN pnpm --filter @diffgazer/registry build \
 # Alpine had published the fixed util-linux for aarch64 but not x86_64, so
 # `apk upgrade` could not help on the CI runner. alpine-slim is nginx +
 # busybox only: nothing to patch there and less to attack.
-FROM nginx:1.31.5-alpine-slim@sha256:3b171d7224b669faa3cc2137fea0a65301791df1ec1f271ebd2a2b7461f7fade AS runtime
+FROM nginx:1.31.10-alpine-slim@sha256:c293b28729906d97fa5302fce3bd79bd27a3ea9a5d9604e21c6ff0ebf14549fc AS runtime
 
 # The pinned base lags Alpine's security releases and the deploy workflow
 # refuses to promote an image with HIGH/CRITICAL findings, so pull the fixed
